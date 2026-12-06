@@ -1,6 +1,6 @@
 package com.bytehonor.sdk.intent.human.constant;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 
 /**
  * 

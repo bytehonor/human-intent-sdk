@@ -3,8 +3,8 @@ package com.bytehonor.sdk.intent.human.chat;
 import java.util.List;
 
 import com.bytehonor.sdk.api.tuling.TulingApiClient;
-import com.bytehonor.sdk.framework.lang.string.StringKit;
-import com.bytehonor.sdk.framework.lang.string.StringRemoveUtils;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
+import com.bytehonor.sdk.framework.lang.text.StringRemoveUtils;
 import com.bytehonor.sdk.framework.lang.util.RandomKit;
 import com.google.common.collect.Lists;
 

@@ -9,11 +9,11 @@ import java.util.Set;
 import org.springframework.util.CollectionUtils;
 
 import com.bytehonor.sdk.framework.lang.constant.CharConstants;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
-import com.bytehonor.sdk.framework.lang.match.WordMatcher;
-import com.bytehonor.sdk.framework.lang.string.StringKit;
-import com.bytehonor.sdk.framework.lang.string.StringSliceUtils;
-import com.bytehonor.sdk.framework.lang.string.StringSplitUtils;
+import com.bytehonor.sdk.framework.lang.match.WordFilter;
+import com.bytehonor.sdk.framework.lang.text.StringSliceUtils;
+import com.bytehonor.sdk.framework.lang.text.StringSplitUtils;
 import com.bytehonor.sdk.framework.lang.util.PatternKit;
 
 public class IntentMatcher {
@@ -29,14 +29,14 @@ public class IntentMatcher {
     /**
      * 排除的条件, 满足一组就排除 or
      */
-    private final List<WordMatcher> excluders;
+    private final List<WordFilter> excluders;
 
     /**
      * 满足的条件, 满足一组就可以 or
      */
-    private final List<WordMatcher> includers;
+    private final List<WordFilter> includers;
 
-    public IntentMatcher(String pattern, int limit, List<WordMatcher> excluders, List<WordMatcher> includers) {
+    public IntentMatcher(String pattern, int limit, List<WordFilter> excluders, List<WordFilter> includers) {
         this.pattern = pattern;
         this.limit = limit;
         this.excluders = excluders;
@@ -70,11 +70,11 @@ public class IntentMatcher {
         return pattern;
     }
 
-    public List<WordMatcher> getExcluders() {
+    public List<WordFilter> getExcluders() {
         return excluders;
     }
 
-    public List<WordMatcher> getIncluders() {
+    public List<WordFilter> getIncluders() {
         return includers;
     }
 
@@ -136,12 +136,12 @@ public class IntentMatcher {
         return result;
     }
 
-    private static boolean doMatch(Set<String> words, List<WordMatcher> matchers) {
+    private static boolean doMatch(Set<String> words, List<WordFilter> matchers) {
         if (CollectionUtils.isEmpty(words) || CollectionUtils.isEmpty(matchers)) {
             return false;
         }
 
-        for (WordMatcher matcher : matchers) {
+        for (WordFilter matcher : matchers) {
             if (matcher.match(words)) {
                 return true;
             }
@@ -159,16 +159,16 @@ public class IntentMatcher {
 
         private int limit;
 
-        private final List<WordMatcher> excluders;
+        private final List<WordFilter> excluders;
 
-        private final List<WordMatcher> includers;
+        private final List<WordFilter> includers;
 
         private Builder(String pattern) {
             Objects.requireNonNull(pattern, "pattern");
             this.pattern = pattern;
             this.limit = pattern.length() * 30;
-            this.excluders = new ArrayList<WordMatcher>();
-            this.includers = new ArrayList<WordMatcher>();
+            this.excluders = new ArrayList<WordFilter>();
+            this.includers = new ArrayList<WordFilter>();
         }
 
         public Builder limit(int limit) {
@@ -183,14 +183,14 @@ public class IntentMatcher {
         public Builder exclude(String... words) {
             Objects.requireNonNull(words, "words");
 
-            this.excluders.add(WordMatcher.of(words));
+            this.excluders.add(WordFilter.of(words));
             return this;
         }
 
         public Builder include(String... words) {
             Objects.requireNonNull(words, "words");
 
-            this.includers.add(WordMatcher.of(words));
+            this.includers.add(WordFilter.of(words));
             return this;
         }
 

@@ -1,6 +1,6 @@
 package com.bytehonor.sdk.intent.human.util;
 
-import com.bytehonor.sdk.framework.lang.string.StringKit;
+import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.intent.human.resolver.IntentResolver;
 
 public class IntentRecognizeUtils {
