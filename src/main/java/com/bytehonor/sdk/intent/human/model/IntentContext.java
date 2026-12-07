@@ -4,9 +4,9 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.intent.human.exception.HumanIntentException;
 import com.bytehonor.sdk.intent.human.resolver.IntentResolver;
 
@@ -29,9 +29,9 @@ public class IntentContext implements Serializable {
     private final Set<String> publics;
 
     public IntentContext(boolean ack, String app, String name, String platform) {
-        Objects.requireNonNull(app, "app");
-        Objects.requireNonNull(name, "name");
-        Objects.requireNonNull(platform, "platform");
+        Tools.requireNonNull(app, "app");
+        Tools.requireNonNull(name, "name");
+        Tools.requireNonNull(platform, "platform");
 
         this.ack = ack;
         this.app = app;
@@ -71,7 +71,7 @@ public class IntentContext implements Serializable {
     }
 
     public void add(IntentResolver resolver) {
-        Objects.requireNonNull(resolver, "resolver");
+        Tools.requireNonNull(resolver, "resolver");
         String pattern = resolver.matcher().getPattern();
         if (privates.contains(pattern)) {
             throw new HumanIntentException("privates exists, pattern:" + pattern);

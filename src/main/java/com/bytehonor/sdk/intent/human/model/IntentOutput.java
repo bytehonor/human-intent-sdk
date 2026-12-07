@@ -1,7 +1,8 @@
 package com.bytehonor.sdk.intent.human.model;
 
 import java.io.Serializable;
-import java.util.Objects;
+
+import com.bytehonor.sdk.framework.lang.core.Tools;
 
 public class IntentOutput implements Serializable {
 
@@ -24,8 +25,8 @@ public class IntentOutput implements Serializable {
     }
 
     public IntentOutput(String type, String value) {
-        Objects.requireNonNull(type, "type");
-        Objects.requireNonNull(value, "value");
+        Tools.requireNonNull(type, "type");
+        Tools.requireNonNull(value, "value");
         this.type = type;
         this.value = value;
     }

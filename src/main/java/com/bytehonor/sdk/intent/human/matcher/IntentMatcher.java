@@ -3,12 +3,12 @@ package com.bytehonor.sdk.intent.human.matcher;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
 import com.bytehonor.sdk.framework.lang.constant.CharConstants;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
 import com.bytehonor.sdk.framework.lang.match.WordFilter;
 import com.bytehonor.sdk.framework.lang.text.TextSlicer;
@@ -163,7 +163,7 @@ public class IntentMatcher {
         private final List<WordFilter> includers;
 
         private Builder(String pattern) {
-            Objects.requireNonNull(pattern, "pattern");
+            Tools.requireNonNull(pattern, "pattern");
             this.pattern = pattern;
             this.limit = pattern.length() * 30;
             this.excluders = new ArrayList<WordFilter>();
@@ -180,14 +180,14 @@ public class IntentMatcher {
         }
 
         public Builder exclude(String... words) {
-            Objects.requireNonNull(words, "words");
+            Tools.requireNonNull(words, "words");
 
             this.excluders.add(WordFilter.of(words));
             return this;
         }
 
         public Builder include(String... words) {
-            Objects.requireNonNull(words, "words");
+            Tools.requireNonNull(words, "words");
 
             this.includers.add(WordFilter.of(words));
             return this;

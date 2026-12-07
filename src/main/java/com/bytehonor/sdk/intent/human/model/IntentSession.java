@@ -1,7 +1,8 @@
 package com.bytehonor.sdk.intent.human.model;
 
 import java.io.Serializable;
-import java.util.Objects;
+
+import com.bytehonor.sdk.framework.lang.core.Tools;
 
 public class IntentSession implements Serializable {
 
@@ -24,7 +25,7 @@ public class IntentSession implements Serializable {
     private long time;
 
     public static IntentSession init(String uuid, String app, String platform) {
-        Objects.requireNonNull(uuid, "uuid");
+        Tools.requireNonNull(uuid, "uuid");
 
         IntentSession session = new IntentSession();
         session.setUuid(uuid);

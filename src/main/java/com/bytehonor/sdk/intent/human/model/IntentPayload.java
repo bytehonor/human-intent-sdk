@@ -1,9 +1,9 @@
 package com.bytehonor.sdk.intent.human.model;
 
 import java.io.Serializable;
-import java.util.Objects;
 import java.util.Set;
 
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.intent.human.matcher.IntentMatcher;
 
 public class IntentPayload implements Serializable {
@@ -22,7 +22,7 @@ public class IntentPayload implements Serializable {
     }
 
     public static IntentPayload of(String query) {
-        Objects.requireNonNull(query, "query");
+        Tools.requireNonNull(query, "query");
         IntentPayload payload = new IntentPayload();
         payload.setQuery(query);
         payload.setWords(IntentMatcher.words(query));

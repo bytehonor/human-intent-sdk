@@ -3,7 +3,8 @@ package com.bytehonor.sdk.intent.human.model;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
+
+import com.bytehonor.sdk.framework.lang.core.Tools;
 
 public class IntentAnswer implements Serializable {
 
@@ -28,7 +29,7 @@ public class IntentAnswer implements Serializable {
     }
 
     public IntentAnswer add(IntentOutput output) {
-        Objects.requireNonNull(output, "output");
+        Tools.requireNonNull(output, "output");
         list.add(output);
         return this;
     }

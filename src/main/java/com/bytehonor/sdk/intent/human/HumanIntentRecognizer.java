@@ -2,13 +2,13 @@ package com.bytehonor.sdk.intent.human;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.framework.lang.constant.TimeConstants;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
+import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.intent.human.chat.ChatClient;
 import com.bytehonor.sdk.intent.human.constant.IntentConstants;
 import com.bytehonor.sdk.intent.human.listener.IntentListenerThread;
@@ -37,15 +37,15 @@ public final class HumanIntentRecognizer {
     private final IntentWorker worker;
 
     private HumanIntentRecognizer(IntentContext context, IntentWorker worker) {
-        Objects.requireNonNull(context, "context");
-        Objects.requireNonNull(worker, "worker");
+        Tools.requireNonNull(context, "context");
+        Tools.requireNonNull(worker, "worker");
 
         this.context = context;
         this.worker = worker;
     }
 
     public IntentResult recognize(IntentRequest request) {
-        Objects.requireNonNull(request, "request");
+        Tools.requireNonNull(request, "request");
 
         IntentSession session = doSessionBefore(request.getUuid());
 
@@ -56,7 +56,7 @@ public final class HumanIntentRecognizer {
     }
 
     private void doSessionAfter(IntentSession session, IntentResult result) {
-        Objects.requireNonNull(session, "session");
+        Tools.requireNonNull(session, "session");
 
         session.setId(session.getId() + 1);
         session.setNowIntent(result.getResolver());
@@ -68,7 +68,7 @@ public final class HumanIntentRecognizer {
     }
 
     private IntentSession doSessionBefore(String uuid) {
-        Objects.requireNonNull(uuid, "uuid");
+        Tools.requireNonNull(uuid, "uuid");
 
         IntentSession session = worker.get(uuid);
         if (session == null) {
@@ -82,7 +82,7 @@ public final class HumanIntentRecognizer {
     }
 
     public HumanIntentRecognizer add(IntentResolver resolver) {
-        Objects.requireNonNull(resolver, "resolver");
+        Tools.requireNonNull(resolver, "resolver");
 
         this.context.add(resolver);
         return this;
@@ -95,7 +95,7 @@ public final class HumanIntentRecognizer {
      * @return
      */
     private IntentResult doRecognize(IntentRequest request, IntentSession session) {
-        Objects.requireNonNull(request, "request");
+        Tools.requireNonNull(request, "request");
 
         long now = System.currentTimeMillis();
         if (session.isPaused() && (now - session.getTime() < TimeConstants.HOUR)) {
@@ -137,7 +137,7 @@ public final class HumanIntentRecognizer {
     }
 
     private List<IntentResolver> doParse(IntentPayload payload, IntentSession session) {
-        Objects.requireNonNull(payload, "payload");
+        Tools.requireNonNull(payload, "payload");
         if (StringKit.isEmpty(payload.getQuery())) {
             LOG.warn("query is empty");
             return new ArrayList<IntentResolver>();
@@ -186,25 +186,25 @@ public final class HumanIntentRecognizer {
         }
 
         public Builder app(String app) {
-            Objects.requireNonNull(app, "app");
+            Tools.requireNonNull(app, "app");
             this.app = app;
             return this;
         }
 
         public Builder name(String name) {
-            Objects.requireNonNull(name, "name");
+            Tools.requireNonNull(name, "name");
             this.name = name;
             return this;
         }
 
         public Builder platform(String platform) {
-            Objects.requireNonNull(platform, "platform");
+            Tools.requireNonNull(platform, "platform");
             this.platform = platform;
             return this;
         }
 
         public Builder worker(IntentWorker worker) {
-            Objects.requireNonNull(worker, "worker");
+            Tools.requireNonNull(worker, "worker");
             this.worker = worker;
             return this;
         }
