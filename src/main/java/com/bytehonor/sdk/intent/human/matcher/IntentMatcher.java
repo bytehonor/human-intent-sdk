@@ -6,14 +6,13 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-import org.springframework.util.CollectionUtils;
-
 import com.bytehonor.sdk.framework.lang.constant.CharConstants;
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
 import com.bytehonor.sdk.framework.lang.match.WordFilter;
-import com.bytehonor.sdk.framework.lang.text.StringSliceUtils;
-import com.bytehonor.sdk.framework.lang.text.StringSplitUtils;
+import com.bytehonor.sdk.framework.lang.text.TextSlicer;
+import com.bytehonor.sdk.framework.lang.text.TextSpliter;
 import com.bytehonor.sdk.framework.lang.util.PatternKit;
 
 public class IntentMatcher {
@@ -52,7 +51,7 @@ public class IntentMatcher {
     }
 
     public boolean match(int length, Set<String> words) {
-        if (CollectionUtils.isEmpty(words)) {
+        if (CollectionKit.isEmpty(words)) {
             return false;
         }
 
@@ -97,7 +96,7 @@ public class IntentMatcher {
         if (StringKit.isEmpty(text)) {
             return new HashSet<String>();
         }
-        Set<String> raws = StringSplitUtils.toSet(text, CharConstants.BLANK);
+        Set<String> raws = TextSpliter.toSet(text, CharConstants.BLANK);
         int size = raws.size();
         Set<String> result = new HashSet<String>(size * 10);
         Set<String> chineseWords = new HashSet<String>(size * 10);
@@ -119,12 +118,12 @@ public class IntentMatcher {
                 continue;
             }
         }
-        if (CollectionUtils.isEmpty(chineseWords) == false) {
+        if (CollectionKit.isEmpty(chineseWords) == false) {
             for (String chinese : chineseWords) {
                 if (chinese.length() < WORD_MIN_LENGTH) {
                     continue;
                 }
-                Set<String> parts = StringSliceUtils.slice(chinese, CHINESE_MAX_LENGTH);
+                Set<String> parts = TextSlicer.slice(chinese, CHINESE_MAX_LENGTH);
                 for (String part : parts) {
                     if (part.length() < WORD_MIN_LENGTH) {
                         continue;
@@ -137,7 +136,7 @@ public class IntentMatcher {
     }
 
     private static boolean doMatch(Set<String> words, List<WordFilter> matchers) {
-        if (CollectionUtils.isEmpty(words) || CollectionUtils.isEmpty(matchers)) {
+        if (CollectionKit.isEmpty(words) || CollectionKit.isEmpty(matchers)) {
             return false;
         }
 

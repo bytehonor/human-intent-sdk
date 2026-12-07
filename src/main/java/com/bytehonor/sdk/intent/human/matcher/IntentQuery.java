@@ -2,7 +2,7 @@ package com.bytehonor.sdk.intent.human.matcher;
 
 import com.bytehonor.sdk.framework.lang.constant.CharConstants;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.bytehonor.sdk.framework.lang.text.StringRemoveUtils;
+import com.bytehonor.sdk.framework.lang.text.TextRemover;
 import com.bytehonor.sdk.framework.lang.util.PatternKit;
 
 public class IntentQuery {
@@ -14,8 +14,8 @@ public class IntentQuery {
      * @return
      */
     public static String prepare(String text) {
-        text = StringRemoveUtils.removeHttp(text);
-        text = StringRemoveUtils.replaceNonNormalWithBlank(text);
+        text = TextRemover.removeHttp(text);
+        text = TextRemover.replaceNonNormalWithBlank(text);
         if (StringKit.isEmpty(text)) {
             return "";
         }

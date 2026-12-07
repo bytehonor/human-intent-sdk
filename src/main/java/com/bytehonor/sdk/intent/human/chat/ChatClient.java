@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.bytehonor.sdk.api.tuling.TulingApiClient;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.bytehonor.sdk.framework.lang.text.StringRemoveUtils;
+import com.bytehonor.sdk.framework.lang.text.TextRemover;
 import com.bytehonor.sdk.framework.lang.util.RandomKit;
 import com.google.common.collect.Lists;
 
@@ -15,7 +15,7 @@ public class ChatClient {
     private static final String DEF = "不知道怎么回答你了";
 
     public static String ask(String query, String user) {
-        String clear = StringRemoveUtils.removeNonChinese(query);
+        String clear = TextRemover.removeNonChinese(query);
         if (StringKit.isEmpty(clear)) {
             return ok();
         }

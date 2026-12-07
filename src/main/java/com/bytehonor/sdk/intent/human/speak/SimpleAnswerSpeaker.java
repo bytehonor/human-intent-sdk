@@ -2,8 +2,7 @@ package com.bytehonor.sdk.intent.human.speak;
 
 import java.util.List;
 
-import org.springframework.util.CollectionUtils;
-
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.intent.human.model.IntentAnswer;
 import com.bytehonor.sdk.intent.human.model.IntentOutput;
 
@@ -12,7 +11,7 @@ public class SimpleAnswerSpeaker implements AnswerSpeak {
     @Override
     public String speak(IntentAnswer answer) {
         List<IntentOutput> list = answer.getList();
-        if (CollectionUtils.isEmpty(list)) {
+        if (CollectionKit.isEmpty(list)) {
             return "";
         }
         StringBuilder sb = new StringBuilder();

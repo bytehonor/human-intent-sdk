@@ -9,7 +9,7 @@ public class IntentRecognizeUtils {
         if (StringKit.isEmpty(app) || recognizer == null) {
             return false;
         }
-//        if (CollectionUtils.isEmpty(recognizer.apps())) {
+//        if (CollectionKit.isEmpty(recognizer.apps())) {
 //            return false;
 //        }
 //        if (recognizer.apps().contains(IntentConstants.ANY) == false && recognizer.apps().contains(app) == false) {

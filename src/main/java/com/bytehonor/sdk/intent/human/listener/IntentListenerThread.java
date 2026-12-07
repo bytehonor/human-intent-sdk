@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.util.CollectionUtils;
 
+import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.thread.LinkedBlockingThread;
 import com.bytehonor.sdk.framework.lang.thread.QueueConsumer;
 import com.bytehonor.sdk.intent.human.model.IntentResult;
@@ -56,7 +56,7 @@ public class IntentListenerThread {
 
     private static void filterResult(final IntentResult result) {
         List<IntentListener> listeners = IntentListenerFactory.list();
-        if (CollectionUtils.isEmpty(listeners)) {
+        if (CollectionKit.isEmpty(listeners)) {
             return;
         }
         for (IntentListener listener : listeners) {
