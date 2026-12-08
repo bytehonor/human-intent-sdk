@@ -9,7 +9,7 @@ import com.bytehonor.sdk.framework.lang.constant.CharConstants;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.core.Tools;
-import com.bytehonor.sdk.framework.lang.exception.SpringLangException;
+import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 import com.bytehonor.sdk.framework.lang.match.WordFilter;
 import com.bytehonor.sdk.framework.lang.text.TextSlicer;
 import com.bytehonor.sdk.framework.lang.text.TextSpliter;
@@ -172,7 +172,7 @@ public class IntentMatcher {
 
         public Builder limit(int limit) {
             if (limit < 1) {
-                throw new SpringLangException("invalid limit:" + limit);
+                throw new LangFrameworkException("invalid limit:" + limit);
             }
 
             this.limit = limit;
