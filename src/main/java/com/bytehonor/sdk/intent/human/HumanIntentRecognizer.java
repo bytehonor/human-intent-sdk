@@ -11,7 +11,7 @@ import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.intent.human.chat.ChatClient;
 import com.bytehonor.sdk.intent.human.constant.IntentConstants;
-import com.bytehonor.sdk.intent.human.listener.IntentListenerThread;
+import com.bytehonor.sdk.intent.human.listener.IntentResultTask;
 import com.bytehonor.sdk.intent.human.matcher.IntentMatcher;
 import com.bytehonor.sdk.intent.human.model.IntentAnswer;
 import com.bytehonor.sdk.intent.human.model.IntentContext;
@@ -64,7 +64,7 @@ public final class HumanIntentRecognizer {
 
         result.setSession(session);
 
-        IntentListenerThread.add(result);
+        IntentResultTask.submit(result);
     }
 
     private IntentSession doSessionBefore(String uuid) {
