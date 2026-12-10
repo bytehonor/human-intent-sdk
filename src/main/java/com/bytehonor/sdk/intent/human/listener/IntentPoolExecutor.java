@@ -12,7 +12,7 @@ public class IntentPoolExecutor {
     private final ExecutorService executor;
 
     private IntentPoolExecutor() {
-        this.executor = ThreadPoolBuilder.full(NAMED);
+        this.executor = ThreadPoolBuilder.single(NAMED);
     }
     
     private static class LazyHolder {
