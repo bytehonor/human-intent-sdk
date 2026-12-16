@@ -10,9 +10,9 @@ import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
-import com.bytehonor.sdk.framework.lang.match.WordFilter;
+import com.bytehonor.sdk.framework.lang.match.TermRule;
 import com.bytehonor.sdk.framework.lang.text.TextSlicer;
-import com.bytehonor.sdk.framework.lang.text.TextSpliter;
+import com.bytehonor.sdk.framework.lang.text.TextSplitter;
 import com.bytehonor.sdk.framework.lang.util.PatternKit;
 
 public class IntentMatcher {
@@ -28,14 +28,14 @@ public class IntentMatcher {
     /**
      * 排除的条件, 满足一组就排除 or
      */
-    private final List<WordFilter> excluders;
+    private final List<TermRule> excluders;
 
     /**
      * 满足的条件, 满足一组就可以 or
      */
-    private final List<WordFilter> includers;
+    private final List<TermRule> includers;
 
-    public IntentMatcher(String pattern, int limit, List<WordFilter> excluders, List<WordFilter> includers) {
+    public IntentMatcher(String pattern, int limit, List<TermRule> excluders, List<TermRule> includers) {
         this.pattern = pattern;
         this.limit = limit;
         this.excluders = excluders;
@@ -69,11 +69,11 @@ public class IntentMatcher {
         return pattern;
     }
 
-    public List<WordFilter> getExcluders() {
+    public List<TermRule> getExcluders() {
         return excluders;
     }
 
-    public List<WordFilter> getIncluders() {
+    public List<TermRule> getIncluders() {
         return includers;
     }
 
@@ -96,7 +96,7 @@ public class IntentMatcher {
         if (StringKit.isEmpty(text)) {
             return new HashSet<String>();
         }
-        Set<String> raws = TextSpliter.toSet(text, CharConstants.BLANK);
+        Set<String> raws = TextSplitter.toSet(text, CharConstants.BLANK);
         int size = raws.size();
         Set<String> result = new HashSet<String>(size * 10);
         Set<String> chineseWords = new HashSet<String>(size * 10);
@@ -135,12 +135,12 @@ public class IntentMatcher {
         return result;
     }
 
-    private static boolean doMatch(Set<String> words, List<WordFilter> matchers) {
+    private static boolean doMatch(Set<String> words, List<TermRule> matchers) {
         if (CollectionKit.isEmpty(words) || CollectionKit.isEmpty(matchers)) {
             return false;
         }
 
-        for (WordFilter matcher : matchers) {
+        for (TermRule matcher : matchers) {
             if (matcher.match(words)) {
                 return true;
             }
@@ -158,16 +158,16 @@ public class IntentMatcher {
 
         private int limit;
 
-        private final List<WordFilter> excluders;
+        private final List<TermRule> excluders;
 
-        private final List<WordFilter> includers;
+        private final List<TermRule> includers;
 
         private Builder(String pattern) {
             Tools.requireNonNull(pattern, "pattern");
             this.pattern = pattern;
             this.limit = pattern.length() * 30;
-            this.excluders = new ArrayList<WordFilter>();
-            this.includers = new ArrayList<WordFilter>();
+            this.excluders = new ArrayList<TermRule>();
+            this.includers = new ArrayList<TermRule>();
         }
 
         public Builder limit(int limit) {
@@ -182,14 +182,14 @@ public class IntentMatcher {
         public Builder exclude(String... words) {
             Tools.requireNonNull(words, "words");
 
-            this.excluders.add(WordFilter.of(words));
+            this.excluders.add(TermRule.of(words));
             return this;
         }
 
         public Builder include(String... words) {
             Tools.requireNonNull(words, "words");
 
-            this.includers.add(WordFilter.of(words));
+            this.includers.add(TermRule.of(words));
             return this;
         }
 
