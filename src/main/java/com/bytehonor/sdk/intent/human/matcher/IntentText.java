@@ -4,7 +4,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 import com.bytehonor.sdk.framework.lang.constant.CharConstants;
-import com.bytehonor.sdk.framework.lang.core.CollectionKit;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.text.TextRemover;
 import com.bytehonor.sdk.framework.lang.text.TextSlicer;
@@ -58,14 +57,14 @@ public final class IntentText {
      * @param text 原始文本
      * @return 词集合
      */
-    public static Set<String> words(String text) {
+    public static Set<String> terms(String text) {
         text = normalize(text);
         if (StringKit.isEmpty(text)) {
             return new HashSet<>();
         }
         Set<String> raws = TextSplitter.toSet(text, CharConstants.BLANK);
-        Set<String> result = new HashSet<>(raws.size() * 10);
-        Set<String> chineseWords = new HashSet<>(raws.size() * 10);
+        Set<String> result = new HashSet<String>(raws.size() * 10);
+        Set<String> chineseWords = new HashSet<String>(raws.size() * 10);
         for (String raw : raws) {
             if (raw.length() < MIN_WORD_LENGTH) {
                 continue;

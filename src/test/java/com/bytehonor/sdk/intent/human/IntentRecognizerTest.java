@@ -36,8 +36,8 @@ class IntentRecognizerTest {
                 .acknowledgeQuery(true).chatResponder(responder).build();
     }
 
-    private static IntentResolver resolver(String label, String... words) {
-        IntentMatcher matcher = IntentMatcher.builder(label).require(words).build();
+    private static IntentResolver resolver(String label, String... terms) {
+        IntentMatcher matcher = IntentMatcher.builder(label).require(terms).build();
         return new IntentResolver() {
             @Override
             public boolean hidden() {
@@ -209,8 +209,8 @@ class IntentRecognizerTest {
     @Test
     void testWordsAreUnmodifiable() {
         IntentInput input = IntentInput.of("hello");
-        Set<String> words = input.getWords();
-        assertTrue(words.contains("hello"));
-        assertThrows(UnsupportedOperationException.class, () -> words.add("x"));
+        Set<String> terms = input.getTerms();
+        assertTrue(terms.contains("hello"));
+        assertThrows(UnsupportedOperationException.class, () -> terms.add("x"));
     }
 }

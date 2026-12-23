@@ -17,7 +17,7 @@ public class AskNameIntentResolver implements IntentResolver {
 
     @Override
     public IntentAnswer resolve(IntentInput input, IntentSession session, RecognizerContext context) {
-        boolean called = input.getWords().contains("叫") || input.getWords().contains("名字");
+        boolean called = input.getTerms().contains("叫") || input.getTerms().contains("名字");
         String verb = called ? "叫" : "是";
         return IntentAnswer.of().text("我" + verb + context.getAssistantName());
     }

@@ -25,11 +25,11 @@ class IntentTextAndMatcherTest {
 
     @Test
     void testWordsSplitsEnglishAndChinese() {
-        Set<String> words = IntentText.words("播放Music");
+        Set<String> terms = IntentText.terms("播放Music");
 
-        assertTrue(words.contains("music"));
-        assertTrue(words.contains("播"));
-        assertTrue(words.contains("播放"));
+        assertTrue(terms.contains("music"));
+        assertTrue(terms.contains("播"));
+        assertTrue(terms.contains("播放"));
     }
 
     @Test

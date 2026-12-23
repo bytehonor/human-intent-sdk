@@ -13,27 +13,27 @@ public final class IntentInput {
 
     private final String query;
 
-    private final Set<String> words;
+    private final Set<String> terms;
 
     private final int length;
 
-    private IntentInput(String query, Set<String> words, int length) {
+    private IntentInput(String query, Set<String> terms, int length) {
         this.query = query;
-        this.words = Collections.unmodifiableSet(words);
+        this.terms = Collections.unmodifiableSet(terms);
         this.length = length;
     }
 
     public static IntentInput of(String query) {
         Tools.requireNonNull(query, "query");
-        return new IntentInput(query, IntentText.words(query), query.length());
+        return new IntentInput(query, IntentText.terms(query), query.length());
     }
 
     public String getQuery() {
         return query;
     }
 
-    public Set<String> getWords() {
-        return words;
+    public Set<String> getTerms() {
+        return terms;
     }
 
     public int getLength() {

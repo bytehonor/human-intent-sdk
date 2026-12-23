@@ -26,7 +26,7 @@ public enum IntentPlatform {
         this.label = label;
     }
 
-    public static IntentPlatform fromKey(String key) {
+    public static IntentPlatform keyOf(String key) {
         if (StringKit.isEmpty(key)) {
             return UNDEFINED;
         }
@@ -38,11 +38,11 @@ public enum IntentPlatform {
         return UNDEFINED;
     }
 
-    public String getKey() {
+    public String key() {
         return key;
     }
 
-    public String getLabel() {
+    public String label() {
         return label;
     }
 }

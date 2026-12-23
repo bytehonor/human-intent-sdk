@@ -43,17 +43,17 @@ public class IntentMatcher {
         if (input == null) {
             return false;
         }
-        Set<String> words = input.getWords();
-        if (CollectionKit.isEmpty(words)) {
+        Set<String> terms = input.getTerms();
+        if (CollectionKit.isEmpty(terms)) {
             return false;
         }
         if (input.getLength() > maxLength) {
             return false;
         }
-        if (matchAny(words, forbiddenRules)) {
+        if (matchAny(terms, forbiddenRules)) {
             return false;
         }
-        return matchAny(words, requiredRules);
+        return matchAny(terms, requiredRules);
     }
 
     public String getLabel() {
@@ -73,12 +73,12 @@ public class IntentMatcher {
         return "label:" + label + ", required:" + requiredRules.size() + ", forbidden:" + forbiddenRules.size();
     }
 
-    private static boolean matchAny(Set<String> words, List<TermRule> rules) {
-        if (CollectionKit.isEmpty(words) || CollectionKit.isEmpty(rules)) {
+    private static boolean matchAny(Set<String> terms, List<TermRule> rules) {
+        if (CollectionKit.isEmpty(terms) || CollectionKit.isEmpty(rules)) {
             return false;
         }
         for (TermRule rule : rules) {
-            if (rule.match(words)) {
+            if (rule.match(terms)) {
                 return true;
             }
         }
@@ -118,18 +118,18 @@ public class IntentMatcher {
         /**
          * 排除条件：满足任意一组即不匹配；组内各词为 AND。
          */
-        public Builder forbid(String... words) {
-            Tools.requireNonNull(words, "words");
-            this.forbiddenRules.add(TermRule.of(words));
+        public Builder forbid(String... terms) {
+            Tools.requireNonNull(terms, "terms");
+            this.forbiddenRules.add(TermRule.of(terms));
             return this;
         }
 
         /**
          * 包含条件：满足任意一组即匹配；组内各词为 AND。
          */
-        public Builder require(String... words) {
-            Tools.requireNonNull(words, "words");
-            this.requiredRules.add(TermRule.of(words));
+        public Builder require(String... terms) {
+            Tools.requireNonNull(terms, "terms");
+            this.requiredRules.add(TermRule.of(terms));
             return this;
         }
 
