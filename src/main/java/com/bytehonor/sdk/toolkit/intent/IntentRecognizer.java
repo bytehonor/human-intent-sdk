@@ -12,7 +12,7 @@ import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.toolkit.intent.chat.ChatResponder;
 import com.bytehonor.sdk.toolkit.intent.chat.TulingChatResponder;
 import com.bytehonor.sdk.toolkit.intent.constant.IntentPlatform;
-import com.bytehonor.sdk.toolkit.intent.listener.IntentResultDispatcher;
+import com.bytehonor.sdk.toolkit.intent.callback.IntentResultDispatcher;
 import com.bytehonor.sdk.toolkit.intent.model.IntentAnswer;
 import com.bytehonor.sdk.toolkit.intent.model.IntentInput;
 import com.bytehonor.sdk.toolkit.intent.model.IntentRequest;
@@ -83,7 +83,7 @@ public final class IntentRecognizer {
         sessionStore.save(session.getSessionId(), session);
 
         result.setSession(session);
-        IntentResultDispatcher.submit(result);
+        IntentResultDispatcher.dispatch(result);
     }
 
     private IntentResult doRecognize(IntentRequest request, IntentSession session) {

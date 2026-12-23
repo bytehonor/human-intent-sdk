@@ -22,4 +22,4 @@ IntentResult result = recognizer.recognize(IntentRequest.of("你是谁", session
 - 匹配规则 `IntentMatcher`：`require(...)` 组内 AND、组间 OR；`forbid(...)` 命中任一即排除；`maxLength(...)` 限制输入长度。
 - 会话由 `IntentSessionStore` 保存（默认 `InMemoryIntentSessionStore`，写入后 4 小时过期），可接入 Redis 等分布式存储。
 - 闲聊兜底由 `ChatResponder` 提供（默认 `TulingChatResponder` 调用图灵 API）。
-- 识别结果异步分发给通过 `IntentListeners.add(...)` 注册的监听器。
+- 识别结果异步分发给通过 `IntentCallbackRegistry.register(...)` 注册的回调（`IntentCallback`）。

@@ -1,8 +1,8 @@
-package com.bytehonor.sdk.toolkit.intent.listener;
+package com.bytehonor.sdk.toolkit.intent.callback;
 
 import com.bytehonor.sdk.toolkit.intent.model.IntentResult;
 
-public interface IntentListener {
+public interface IntentCallback {
 
     void onResult(IntentResult result);
 }

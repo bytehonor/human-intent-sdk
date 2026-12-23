@@ -1,4 +1,4 @@
-package com.bytehonor.sdk.toolkit.intent.listener;
+package com.bytehonor.sdk.toolkit.intent.callback;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -11,7 +11,7 @@ import com.bytehonor.sdk.framework.lang.thread.ThreadPoolBuilder;
 import com.bytehonor.sdk.toolkit.intent.model.IntentResult;
 
 /**
- * 异步分发识别结果给所有监听器；单个监听器异常不影响其余监听器。
+ * 异步分发识别结果给所有回调；单个回调异常不影响其余回调。
  */
 public final class IntentResultDispatcher {
 
@@ -24,24 +24,24 @@ public final class IntentResultDispatcher {
     private IntentResultDispatcher() {
     }
 
-    public static void submit(IntentResult result) {
+    public static void dispatch(IntentResult result) {
         if (result == null) {
             LOG.warn("result null");
             return;
         }
-        List<IntentListener> listeners = IntentListeners.all();
-        if (CollectionKit.isEmpty(listeners)) {
+        List<IntentCallback> callbacks = IntentCallbackRegistry.getCallbacks();
+        if (CollectionKit.isEmpty(callbacks)) {
             return;
         }
-        EXECUTOR.execute(() -> notifyListeners(result, listeners));
+        EXECUTOR.execute(() -> notifyCallbacks(result, callbacks));
     }
 
-    private static void notifyListeners(IntentResult result, List<IntentListener> listeners) {
-        for (IntentListener listener : listeners) {
+    private static void notifyCallbacks(IntentResult result, List<IntentCallback> callbacks) {
+        for (IntentCallback callback : callbacks) {
             try {
-                listener.onResult(result);
+                callback.onResult(result);
             } catch (Exception e) {
-                LOG.error("notify listener error, listener:{}", listener.getClass().getName(), e);
+                LOG.error("notify callback error, callback:{}", callback.getClass().getName(), e);
             }
         }
     }
