@@ -1,4 +1,4 @@
-# human-intent-sdk
+# intent-toolkit-sdk
 
 意图识别 SDK：解析用户文本 → 匹配意图解析器 → 回答 / 歧义确认 / 闲聊兜底，并维护会话状态。
 
