@@ -1,29 +1,26 @@
 package com.bytehonor.sdk.intent.human.resolver;
 
-import com.bytehonor.sdk.intent.human.constant.MusicUrlEnum;
+import com.bytehonor.sdk.intent.human.constant.MusicTrack;
 import com.bytehonor.sdk.intent.human.matcher.IntentMatcher;
 import com.bytehonor.sdk.intent.human.model.IntentAnswer;
-import com.bytehonor.sdk.intent.human.model.IntentContext;
-import com.bytehonor.sdk.intent.human.model.IntentPayload;
+import com.bytehonor.sdk.intent.human.model.IntentInput;
 import com.bytehonor.sdk.intent.human.model.IntentSession;
+import com.bytehonor.sdk.intent.human.model.RecognizerContext;
 
 public class AskMusicIntentResolver implements IntentResolver {
 
     private final IntentMatcher matcher;
 
     public AskMusicIntentResolver() {
-        this.matcher = IntentMatcher.builder("播放音乐").include("放", "歌").include("首", "歌").include("听", "歌").include("音乐")
-                .build();
+        this.matcher = IntentMatcher.builder("播放音乐").require("放", "歌").require("首", "歌").require("听", "歌")
+                .require("音乐").build();
     }
 
     @Override
-    public IntentAnswer answer(IntentPayload payload, IntentSession session, IntentContext context) {
-        String mp3 = MusicUrlEnum.random().getUrl();
-        IntentAnswer answer = IntentAnswer.make();
-        answer.p("好的，播放" + context.getName() + "珍藏的音乐");
-        answer.a(mp3);
-        answer.p("好听吗？记住哦，我叫" + context.getName());
-        return answer;
+    public IntentAnswer resolve(IntentInput input, IntentSession session, RecognizerContext context) {
+        String mp3 = MusicTrack.random().getUrl();
+        return IntentAnswer.of().text("好的，播放" + context.getAssistantName() + "珍藏的音乐").audio(mp3)
+                .text("好听吗？记住哦，我叫" + context.getAssistantName());
     }
 
     @Override
@@ -32,8 +29,7 @@ public class AskMusicIntentResolver implements IntentResolver {
     }
 
     @Override
-    public boolean privated() {
+    public boolean hidden() {
         return false;
     }
-
 }

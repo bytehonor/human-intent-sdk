@@ -1,14 +1,13 @@
 package com.bytehonor.sdk.intent.human.constant;
 
-import com.bytehonor.sdk.framework.lang.core.StringKit;
-import com.bytehonor.sdk.framework.lang.util.RandomKit;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * 
- * @author lijianqiang
+ * 内置音乐资源。
  *
+ * @author lijianqiang
  */
-public enum MusicUrlEnum {
+public enum MusicTrack {
 
     HOAPROX_MONBET_REMIX("Hoaprox_MonBet_Remix", "https://m.bytehonor.com/res/music/Hoaprox_MonBet_Remix.mp3"),
 
@@ -24,45 +23,25 @@ public enum MusicUrlEnum {
 
     MAI_LAJIAO("MAI_LAJIAO", "https://m.bytehonor.com/res/music/MAI_LAJIAO.mp3");
 
-    private String key;
+    private final String key;
 
-    private String url;
+    private final String url;
 
-    private MusicUrlEnum(String key, String url) {
+    MusicTrack(String key, String url) {
         this.key = key;
         this.url = url;
     }
 
-    public static MusicUrlEnum keyOf(String key) {
-        if (StringKit.isEmpty(key)) {
-            return HOAPROX_MONBET_REMIX;
-        }
-        for (MusicUrlEnum sc : MusicUrlEnum.values()) {
-            if (key.equals(sc.getKey())) {
-                return sc;
-            }
-        }
-        return HOAPROX_MONBET_REMIX;
-    }
-
-    public static MusicUrlEnum random() {
-        return MusicUrlEnum.values()[RandomKit.integer(0, 2)];
+    public static MusicTrack random() {
+        MusicTrack[] tracks = values();
+        return tracks[ThreadLocalRandom.current().nextInt(tracks.length)];
     }
 
     public String getKey() {
         return key;
     }
 
-    public void setKey(String key) {
-        this.key = key;
-    }
-
     public String getUrl() {
         return url;
     }
-
-    public void setUrl(String url) {
-        this.url = url;
-    }
-
 }

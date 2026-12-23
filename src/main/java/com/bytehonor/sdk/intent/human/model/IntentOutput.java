@@ -4,47 +4,42 @@ import java.io.Serializable;
 
 import com.bytehonor.sdk.framework.lang.core.Tools;
 
+/**
+ * 答复中的一条输出：文本或音频地址。
+ */
 public class IntentOutput implements Serializable {
 
     private static final long serialVersionUID = -364312310080158140L;
 
-    public static final String P = "p";
+    public enum OutputType {
 
-    public static final String A = "a";
+        TEXT,
 
-    private String type;
-
-    private String value;
-
-    public static IntentOutput p(String value) {
-        return new IntentOutput(P, value);
+        AUDIO
     }
 
-    public static IntentOutput a(String value) {
-        return new IntentOutput(A, value);
+    private final OutputType type;
+
+    private final String value;
+
+    private IntentOutput(OutputType type, String value) {
+        this.type = Tools.requireNonNull(type, "type");
+        this.value = Tools.requireNonNull(value, "value");
     }
 
-    public IntentOutput(String type, String value) {
-        Tools.requireNonNull(type, "type");
-        Tools.requireNonNull(value, "value");
-        this.type = type;
-        this.value = value;
+    public static IntentOutput text(String value) {
+        return new IntentOutput(OutputType.TEXT, value);
     }
 
-    public String getType() {
+    public static IntentOutput audio(String value) {
+        return new IntentOutput(OutputType.AUDIO, value);
+    }
+
+    public OutputType getType() {
         return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
     }
 
     public String getValue() {
         return value;
     }
-
-    public void setValue(String value) {
-        this.value = value;
-    }
-
 }

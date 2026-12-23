@@ -1,200 +1,140 @@
 package com.bytehonor.sdk.intent.human.matcher;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import com.bytehonor.sdk.framework.lang.constant.CharConstants;
 import com.bytehonor.sdk.framework.lang.core.CollectionKit;
-import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.core.Tools;
 import com.bytehonor.sdk.framework.lang.exception.LangFrameworkException;
 import com.bytehonor.sdk.framework.lang.match.TermRule;
-import com.bytehonor.sdk.framework.lang.text.TextSlicer;
-import com.bytehonor.sdk.framework.lang.text.TextSplitter;
-import com.bytehonor.sdk.framework.lang.util.PatternKit;
+import com.bytehonor.sdk.intent.human.model.IntentInput;
 
+/**
+ * 意图匹配规则。
+ *
+ * <p>
+ * 规则 = 标签 + 长度上限 + 若干包含条件（{@code require}）与排除条件（{@code forbid}）。
+ * 满足任意一个排除条件即不匹配；否则需满足任意一个包含条件。
+ * 单个条件内各词为 AND，多个条件之间为 OR。
+ * </p>
+ */
 public class IntentMatcher {
 
-    private static final int WORD_MIN_LENGTH = 1;
-
-    private static final int CHINESE_MAX_LENGTH = 4;
-
-    private final String pattern;
-
-    private final int limit;
-
     /**
-     * 排除的条件, 满足一组就排除 or
+     * 展示用标签（用于歧义提示与能力列表）。
      */
-    private final List<TermRule> excluders;
+    private final String label;
 
-    /**
-     * 满足的条件, 满足一组就可以 or
-     */
-    private final List<TermRule> includers;
+    private final int maxLength;
 
-    public IntentMatcher(String pattern, int limit, List<TermRule> excluders, List<TermRule> includers) {
-        this.pattern = pattern;
-        this.limit = limit;
-        this.excluders = excluders;
-        this.includers = includers;
+    private final List<TermRule> forbiddenRules;
+
+    private final List<TermRule> requiredRules;
+
+    private IntentMatcher(String label, int maxLength, List<TermRule> forbiddenRules, List<TermRule> requiredRules) {
+        this.label = label;
+        this.maxLength = maxLength;
+        this.forbiddenRules = forbiddenRules;
+        this.requiredRules = requiredRules;
     }
 
-    public boolean match(String text) {
-        if (StringKit.isEmpty(text)) {
+    public boolean match(IntentInput input) {
+        if (input == null) {
             return false;
         }
-
-        return match(text.length(), words(text));
-    }
-
-    public boolean match(int length, Set<String> words) {
+        Set<String> words = input.getWords();
         if (CollectionKit.isEmpty(words)) {
             return false;
         }
-
-        if (length > this.limit) {
+        if (input.getLength() > maxLength) {
             return false;
         }
-
-        if (doMatch(words, this.excluders)) {
+        if (matchAny(words, forbiddenRules)) {
             return false;
         }
-        return doMatch(words, this.includers);
+        return matchAny(words, requiredRules);
     }
 
-    public String getPattern() {
-        return pattern;
+    public String getLabel() {
+        return label;
     }
 
-    public List<TermRule> getExcluders() {
-        return excluders;
+    public List<TermRule> getForbiddenRules() {
+        return forbiddenRules;
     }
 
-    public List<TermRule> getIncluders() {
-        return includers;
+    public List<TermRule> getRequiredRules() {
+        return requiredRules;
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("excluders:").append(excluders.size()).append(", includers:").append(includers.size());
-        return sb.toString();
+        return "label:" + label + ", required:" + requiredRules.size() + ", forbidden:" + forbiddenRules.size();
     }
 
-    /**
-     * 非中文按空格自然分割, 中文超过4个字的重新切割成4字以下的字块
-     * 
-     * @param text
-     * @return
-     */
-    public static Set<String> words(String text) {
-        // 只保留 英文,数字,汉字,空格
-        text = IntentQuery.prepare(text);
-        if (StringKit.isEmpty(text)) {
-            return new HashSet<String>();
-        }
-        Set<String> raws = TextSplitter.toSet(text, CharConstants.BLANK);
-        int size = raws.size();
-        Set<String> result = new HashSet<String>(size * 10);
-        Set<String> chineseWords = new HashSet<String>(size * 10);
-        for (String raw : raws) {
-            if (raw.length() < WORD_MIN_LENGTH) {
-                continue;
-            }
-
-            if (PatternKit.isLetter(raw)) {
-                result.add(raw.toLowerCase()); // 纯英文,直接使用, 且小写
-                continue;
-            }
-            if (PatternKit.isNumber(raw)) {
-                result.add(raw); // 纯数字,直接使用
-                continue;
-            }
-            if (PatternKit.isChinese(raw)) {
-                chineseWords.add(raw); // 汉字块二次分割
-                continue;
-            }
-        }
-        if (CollectionKit.isEmpty(chineseWords) == false) {
-            for (String chinese : chineseWords) {
-                if (chinese.length() < WORD_MIN_LENGTH) {
-                    continue;
-                }
-                Set<String> parts = TextSlicer.slice(chinese, CHINESE_MAX_LENGTH);
-                for (String part : parts) {
-                    if (part.length() < WORD_MIN_LENGTH) {
-                        continue;
-                    }
-                    result.add(part);
-                }
-            }
-        }
-        return result;
-    }
-
-    private static boolean doMatch(Set<String> words, List<TermRule> matchers) {
-        if (CollectionKit.isEmpty(words) || CollectionKit.isEmpty(matchers)) {
+    private static boolean matchAny(Set<String> words, List<TermRule> rules) {
+        if (CollectionKit.isEmpty(words) || CollectionKit.isEmpty(rules)) {
             return false;
         }
-
-        for (TermRule matcher : matchers) {
-            if (matcher.match(words)) {
+        for (TermRule rule : rules) {
+            if (rule.match(words)) {
                 return true;
             }
         }
         return false;
     }
 
-    public static Builder builder(String pattern) {
-        return new Builder(pattern);
+    public static Builder builder(String label) {
+        return new Builder(label);
     }
 
-    public static class Builder {
+    public static final class Builder {
 
-        private final String pattern;
+        private final String label;
 
-        private int limit;
+        private final List<TermRule> forbiddenRules = new ArrayList<>();
 
-        private final List<TermRule> excluders;
+        private final List<TermRule> requiredRules = new ArrayList<>();
 
-        private final List<TermRule> includers;
+        private int maxLength;
 
-        private Builder(String pattern) {
-            Tools.requireNonNull(pattern, "pattern");
-            this.pattern = pattern;
-            this.limit = pattern.length() * 30;
-            this.excluders = new ArrayList<TermRule>();
-            this.includers = new ArrayList<TermRule>();
+        private Builder(String label) {
+            this.label = Tools.requireNonNull(label, "label");
+            this.maxLength = label.length() * 30;
         }
 
-        public Builder limit(int limit) {
-            if (limit < 1) {
-                throw new LangFrameworkException("invalid limit:" + limit);
+        /**
+         * 查询长度上限，默认 标签长度 * 30。
+         */
+        public Builder maxLength(int maxLength) {
+            if (maxLength < 1) {
+                throw new LangFrameworkException("invalid maxLength:" + maxLength);
             }
-
-            this.limit = limit;
+            this.maxLength = maxLength;
             return this;
         }
 
-        public Builder exclude(String... words) {
+        /**
+         * 排除条件：满足任意一组即不匹配；组内各词为 AND。
+         */
+        public Builder forbid(String... words) {
             Tools.requireNonNull(words, "words");
-
-            this.excluders.add(TermRule.of(words));
+            this.forbiddenRules.add(TermRule.of(words));
             return this;
         }
 
-        public Builder include(String... words) {
+        /**
+         * 包含条件：满足任意一组即匹配；组内各词为 AND。
+         */
+        public Builder require(String... words) {
             Tools.requireNonNull(words, "words");
-
-            this.includers.add(TermRule.of(words));
+            this.requiredRules.add(TermRule.of(words));
             return this;
         }
 
         public IntentMatcher build() {
-            return new IntentMatcher(pattern, limit, excluders, includers);
+            return new IntentMatcher(label, maxLength, forbiddenRules, requiredRules);
         }
     }
 }

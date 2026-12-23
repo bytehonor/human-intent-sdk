@@ -2,21 +2,20 @@ package com.bytehonor.sdk.intent.human.exception;
 
 /**
  * @author lijianqiang
- *
  */
-public class HumanIntentException extends RuntimeException {
+public class IntentException extends RuntimeException {
 
     private static final long serialVersionUID = 8241747723232910227L;
 
-    public HumanIntentException() {
+    public IntentException() {
         super();
     }
 
-    public HumanIntentException(String message) {
+    public IntentException(String message) {
         super(message);
     }
 
-    public HumanIntentException(Exception cause) {
+    public IntentException(Exception cause) {
         super(cause);
     }
 }

@@ -8,12 +8,12 @@ public class IntentRequest implements Serializable {
 
     private String query;
 
-    private String uuid;
+    private String sessionId;
 
-    public static IntentRequest create(String query, String uuid) {
+    public static IntentRequest of(String query, String sessionId) {
         IntentRequest request = new IntentRequest();
         request.setQuery(query);
-        request.setUuid(uuid);
+        request.setSessionId(sessionId);
         return request;
     }
 
@@ -25,12 +25,11 @@ public class IntentRequest implements Serializable {
         this.query = query;
     }
 
-    public String getUuid() {
-        return uuid;
+    public String getSessionId() {
+        return sessionId;
     }
 
-    public void setUuid(String uuid) {
-        this.uuid = uuid;
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
     }
-
 }

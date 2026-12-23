@@ -4,52 +4,70 @@ import java.io.Serializable;
 
 import com.bytehonor.sdk.framework.lang.core.Tools;
 
+/**
+ * 会话状态。
+ */
 public class IntentSession implements Serializable {
 
     private static final long serialVersionUID = -1460407043271707300L;
 
-    private int id;
+    /**
+     * 轮次，每识别一次 +1。
+     */
+    private int round;
 
     private boolean paused;
 
-    private String uuid;
+    private String sessionId;
 
-    private String app;
+    private String appKey;
 
+    /**
+     * 平台 key，见 {@link com.bytehonor.sdk.intent.human.constant.IntentPlatform}。
+     */
     private String platform;
 
-    private String preIntent;
+    /**
+     * 上一轮命中的解析器（或结果类型）标识。
+     */
+    private String previousResolver;
 
-    private String nowIntent;
+    /**
+     * 本轮命中的解析器（或结果类型）标识。
+     */
+    private String currentResolver;
 
-    private long time;
+    /**
+     * 最近活跃时间（毫秒时间戳）。
+     */
+    private long lastActiveAt;
 
-    public static IntentSession init(String uuid, String app, String platform) {
-        Tools.requireNonNull(uuid, "uuid");
+    public IntentSession() {
+        this.round = 0;
+        this.paused = false;
+        this.lastActiveAt = 0L;
+        this.previousResolver = "";
+        this.currentResolver = "";
+        this.appKey = "";
+        this.platform = "";
+    }
+
+    public static IntentSession of(String sessionId, String appKey, String platform) {
+        Tools.requireNonNull(sessionId, "sessionId");
 
         IntentSession session = new IntentSession();
-        session.setUuid(uuid);
-        session.setApp(app);
+        session.setSessionId(sessionId);
+        session.setAppKey(appKey);
         session.setPlatform(platform);
         return session;
     }
 
-    public IntentSession() {
-        this.id = 0;
-        this.paused = false;
-        this.time = 0L;
-        this.preIntent = "";
-        this.nowIntent = "";
-        this.app = "";
-        this.platform = "";
+    public int getRound() {
+        return round;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+    public void setRound(int round) {
+        this.round = round;
     }
 
     public boolean isPaused() {
@@ -60,20 +78,20 @@ public class IntentSession implements Serializable {
         this.paused = paused;
     }
 
-    public String getUuid() {
-        return uuid;
+    public String getSessionId() {
+        return sessionId;
     }
 
-    public void setUuid(String uuid) {
-        this.uuid = uuid;
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
     }
 
-    public String getApp() {
-        return app;
+    public String getAppKey() {
+        return appKey;
     }
 
-    public void setApp(String app) {
-        this.app = app;
+    public void setAppKey(String appKey) {
+        this.appKey = appKey;
     }
 
     public String getPlatform() {
@@ -84,28 +102,27 @@ public class IntentSession implements Serializable {
         this.platform = platform;
     }
 
-    public String getPreIntent() {
-        return preIntent;
+    public String getPreviousResolver() {
+        return previousResolver;
     }
 
-    public void setPreIntent(String preIntent) {
-        this.preIntent = preIntent;
+    public void setPreviousResolver(String previousResolver) {
+        this.previousResolver = previousResolver;
     }
 
-    public String getNowIntent() {
-        return nowIntent;
+    public String getCurrentResolver() {
+        return currentResolver;
     }
 
-    public void setNowIntent(String nowIntent) {
-        this.nowIntent = nowIntent;
+    public void setCurrentResolver(String currentResolver) {
+        this.currentResolver = currentResolver;
     }
 
-    public long getTime() {
-        return time;
+    public long getLastActiveAt() {
+        return lastActiveAt;
     }
 
-    public void setTime(long time) {
-        this.time = time;
+    public void setLastActiveAt(long lastActiveAt) {
+        this.lastActiveAt = lastActiveAt;
     }
-
 }
