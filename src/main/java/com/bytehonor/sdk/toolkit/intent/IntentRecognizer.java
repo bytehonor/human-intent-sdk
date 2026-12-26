@@ -9,10 +9,10 @@ import org.slf4j.LoggerFactory;
 import com.bytehonor.sdk.framework.lang.constant.TimeConstants;
 import com.bytehonor.sdk.framework.lang.core.StringKit;
 import com.bytehonor.sdk.framework.lang.core.Tools;
-import com.bytehonor.sdk.toolkit.intent.chat.ChatResponder;
-import com.bytehonor.sdk.toolkit.intent.chat.TulingChatResponder;
-import com.bytehonor.sdk.toolkit.intent.constant.IntentPlatform;
 import com.bytehonor.sdk.toolkit.intent.callback.IntentResultDispatcher;
+import com.bytehonor.sdk.toolkit.intent.chat.ChatResponder;
+import com.bytehonor.sdk.toolkit.intent.chat.DefaultChatResponder;
+import com.bytehonor.sdk.toolkit.intent.constant.IntentPlatform;
 import com.bytehonor.sdk.toolkit.intent.model.IntentAnswer;
 import com.bytehonor.sdk.toolkit.intent.model.IntentInput;
 import com.bytehonor.sdk.toolkit.intent.model.IntentRequest;
@@ -204,7 +204,7 @@ public final class IntentRecognizer {
         public IntentRecognizer build() {
             RecognizerContext context = new RecognizerContext(acknowledgeQuery, appKey, assistantName, platform);
             IntentSessionStore store = sessionStore != null ? sessionStore : new InMemoryIntentSessionStore();
-            ChatResponder responder = chatResponder != null ? chatResponder : new TulingChatResponder();
+            ChatResponder responder = chatResponder != null ? chatResponder : new DefaultChatResponder();
             IntentRecognizer recognizer = new IntentRecognizer(context, store, responder);
             recognizer.register(new UnsupportedIntentResolver());
             recognizer.register(new AskMusicIntentResolver());
