@@ -2,12 +2,13 @@ package com.bytehonor.sdk.toolkit.intent.session;
 
 import java.time.Duration;
 
+import com.bytehonor.sdk.framework.lang.cache.CacheCreator;
+import com.bytehonor.sdk.framework.lang.cache.CacheRule;
 import com.bytehonor.sdk.toolkit.intent.model.IntentSession;
-import com.google.common.cache.Cache;
-import com.google.common.cache.CacheBuilder;
+import com.github.benmanes.caffeine.cache.Cache;
 
 /**
- * 基于 Guava Cache 的内存会话存储：写入后 4 小时过期。
+ * 基于 Caffeine 的内存会话存储：写入后 4 小时过期。
  */
 public class InMemoryIntentSessionStore implements IntentSessionStore {
 
@@ -17,13 +18,10 @@ public class InMemoryIntentSessionStore implements IntentSessionStore {
 
     private static final Duration EXPIRE_AFTER_WRITE = Duration.ofHours(4L);
 
-    private static final int CONCURRENCY_LEVEL = 20;
-
     private final Cache<String, IntentSession> cache;
 
     public InMemoryIntentSessionStore() {
-        this.cache = CacheBuilder.newBuilder().initialCapacity(INITIAL_CAPACITY).maximumSize(MAX_SIZE)
-                .expireAfterWrite(EXPIRE_AFTER_WRITE).concurrencyLevel(CONCURRENCY_LEVEL).build();
+        this.cache = CacheCreator.build(CacheRule.afterWrite(INITIAL_CAPACITY, MAX_SIZE, EXPIRE_AFTER_WRITE));
     }
 
     @Override
